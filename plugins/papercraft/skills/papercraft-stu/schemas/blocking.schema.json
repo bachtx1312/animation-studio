@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "05_block/blocking.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "camera": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "preset": { "enum": ["wide", "medium", "close", "two_shot"] },
+        "on": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }], "description": "vai được khung hình nhắm tới" },
+        "move": { "enum": ["push_in", "pull_back", "drift_left", "drift_right", "none"] },
+        "pitch": { "type": "number", "minimum": -20, "maximum": 60, "description": "góc nhìn xuống, độ (âm = nhìn từ dưới lên)" },
+        "fov": { "type": "number", "minimum": 10, "maximum": 70, "description": "góc nhìn dọc của ống kính, độ" },
+        "focus": { "type": "string", "description": "vai được lấy nét (mặc định: người nói đầu tiên của shot)" }
+      }
+    },
+    "place": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "at": { "type": "string", "description": "tên mốc trong set contract" },
+        "pose": { "type": "string" },
+        "face": { "enum": ["left", "right"] }
+      }
+    }
+  },
+  "properties": {
+    "defaults": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "camera": { "$ref": "#/$defs/camera" },
+        "framing": {
+          "type": "object", "additionalProperties": false, "description": "nhân vật chiếm bao nhiêu chiều cao khung (0-1) theo preset",
+          "properties": {
+            "wide": { "type": "number" }, "medium": { "type": "number" }, "two_shot": { "type": "number" }, "close": { "type": "number" },
+            "min_lead": { "type": "number", "description": "nhân vật chính không nhỏ hơn tỉ lệ này" },
+            "set_fill": { "type": "number", "description": "khung không cao hơn tỉ lệ này của phông nền" },
+            "floor": { "type": "number", "description": "chân nhân vật cách đáy khung (tỉ lệ khung)" }
+          }
+        },
+        "timing": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "intro": { "type": "number", "description": "giây trước câu đầu tiên (bối cảnh và nhân vật dựng lên)" },
+            "shot_lead": { "type": "number", "description": "khoảng đệm đầu mỗi shot" },
+            "min_shot": { "type": "number" }, "tail": { "type": "number" },
+            "walk_speed": { "type": "number", "description": "tốc độ đi, chiều cao nhân vật mỗi giây" },
+            "action_time": { "type": "number", "description": "thời lượng một beat chỉ có hành động" }
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "object", "description": "id shot -> camera + chỗ đứng; vị trí nhân vật giữ nguyên qua các shot trong cùng cảnh",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "properties": {
+          "camera": { "$ref": "#/$defs/camera" },
+          "cast": { "type": "object", "additionalProperties": { "$ref": "#/$defs/place" } },
+          "exit": { "type": "array", "items": { "type": "string" }, "description": "vai rời sân khấu từ shot này" }
+        }
+      }
+    }
+  }
+}

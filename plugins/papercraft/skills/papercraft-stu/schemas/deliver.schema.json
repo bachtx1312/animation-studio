@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "09_post/deliver.yaml",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "subtitles": { "type": "boolean", "description": "đốt phụ đề vào hình (mặc định true)" },
+    "font": { "type": "string" },
+    "size": { "type": "integer", "description": "cỡ chữ phụ đề, px ở chiều cao 1080" },
+    "lufs": { "type": "number", "description": "độ lớn tổng (mặc định -16)" },
+    "duck": { "type": "number", "description": "hạ thêm nhạc khi đang có thoại, tuyến tính (0.25 = nén 4:1)" },
+    "bed": { "type": "number", "description": "nhạc + tiếng giấy nằm dưới độ lớn của giọng bao nhiêu dB (mặc định 14)" },
+    "crf": { "type": "integer", "minimum": 14, "maximum": 30, "description": "chất lượng hình H.264 (thấp = nét hơn, file lớn hơn; mặc định 20)" },
+    "srt": { "type": "boolean", "description": "xuất thêm file .srt (mặc định true)" }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "05_block/sets/<id>.set.yaml (the set contract)",
+  "type": "object",
+  "required": ["id", "width", "marks"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "width": { "type": "number", "minimum": 8, "description": "bề ngang sân khấu (x từ -width/2 tới width/2)" },
+    "back": { "type": "number", "description": "z của phông nền (mặc định -6)" },
+    "front": { "type": "number", "description": "z của dải tiền cảnh gần nhất (mặc định 6)" },
+    "height": { "type": "number", "description": "chiều cao phông nền (mặc định 20)" },
+    "floor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "màu sàn của bản khối trơn" },
+    "marks": {
+      "type": "object", "minProperties": 1, "description": "tên mốc -> [x, z] trên sàn, hoặc [x, z, y] trên không (vai mount hang / rod / free)",
+      "additionalProperties": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 }
+    },
+    "notes": { "type": "string" }
+  }
+}

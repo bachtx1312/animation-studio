@@ -1,0 +1,7 @@
+{
+  "name": "papercraft",
+  "version": "0.1.0",
+  "description": "Papercraft / paper-theater animated films: a 9-step pipeline from brief to final video, with the paper engine vendored (papercraft 0.7.0, three.js; MIT).",
+  "author": { "name": "your-name" },
+  "keywords": ["animation", "video", "papercraft", "storybook"]
+}

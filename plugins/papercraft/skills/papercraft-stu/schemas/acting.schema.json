@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "07_animatic/acting.yaml (exceptions only: everything else is automatic)",
+  "type": "object",
+  "additionalProperties": {
+    "type": "array", "description": "id beat -> các hành động thêm, tính từ lúc beat bắt đầu",
+    "items": {
+      "type": "object", "required": ["who"], "additionalProperties": false,
+      "properties": {
+        "who": { "type": "string" },
+        "delay": { "type": "number", "description": "giây sau khi beat bắt đầu" },
+        "do": { "type": "string", "description": "động từ: hop, startle, nod, shake, look_up, look_down, look_left, look_right, look_center, look_at:<vai>, face_left, face_right, walk_to:<mốc>, hoặc tên tư thế / chuyển động" },
+        "pose": { "type": "string" },
+        "blend": { "type": "number" },
+        "rot": { "type": "object", "description": "bộ phận -> [[t, độ], ...] (t tính từ beat + delay)", "additionalProperties": { "type": "array" } },
+        "move": { "type": "object", "description": "bộ phận -> [[t, [dx, dy]], ...]", "additionalProperties": { "type": "array" } },
+        "hop": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "[độ cao, thời lượng]" },
+        "lean": { "type": "array", "description": "[[t, độ], ...]" }
+      }
+    }
+  }
+}

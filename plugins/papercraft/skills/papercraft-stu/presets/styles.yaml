@@ -1,0 +1,25 @@
+# Design styles: the DEFAULTS kits and recipes read (a character sets `style: <name>`; any kit param overrides them).
+# A style is a way of cutting and printing, not a content choice: no species, colour, mood or story.
+# Add your own: any name, the same keys.
+round:
+  description: soft round shapes, cartoon eyes with whites and highlights, curved strips
+  cut: smooth          # strips: smooth curves, spiral curls
+  head: oval           # head kit outline: oval | angular | square | long
+  eyes: kit            # kit | almond | printed | carved
+  mouth: kit           # kit | printed
+  brows: soft          # soft | angular | heavy | none
+  nose: button         # button | ridge | none
+  planes: false        # light / shade planes printed on heads
+  tip: null            # strand tips (fraction of the width); null = the generator's own
+  facet: 0             # angular strips: lit half
+faceted:
+  description: cut planes, straight cuts and sharp kinks, almond eyes, printed lips, two-tone folded strips
+  cut: angular
+  head: angular
+  eyes: almond
+  mouth: printed
+  brows: angular
+  nose: ridge
+  planes: true
+  tip: 0.14
+  facet: 0.22

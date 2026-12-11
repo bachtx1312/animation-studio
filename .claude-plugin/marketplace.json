@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "animation-studio",
+  "description": "Skills that let an AI agent make animated videos, one plugin per animation style.",
+  "owner": { "name": "your-name" },
+  "plugins": [
+    {
+      "name": "papercraft",
+      "description": "Papercraft / paper-theater animated films: a 9-step pipeline (brief, script, cast, voice, block, sets, animatic, render, post) with user approval at each step.",
+      "source": "./plugins/papercraft",
+      "category": "media"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "source": {
+  "name": "papercraft",
+  "version": "0.7.0",
+  "author": "xikhar",
+  "license": "MIT"
+ },
+ "copied_from": "/home/dec13th/.claude/skills/papercraft",
+ "copied_at": "2026-12-10",
+ "files": {
+  "lib/paperkit-2d.js": {
+   "from": "assets/lib/paperkit-2d.js",
+   "sha256": "877df515aa0a284d0af8c8b7b3f11bf778343732e00d921b5f7deb6fddd98bf1"
+  },
+  "lib/paperkit-3d.js": {
+   "from": "assets/lib/paperkit-3d.js",
+   "sha256": "62c4d63a053b888cf5b2c343007b3eb13614e976da719ff7fca74e34d243e9a0"
+  },
+  "lib/paper-puppet.js": {
+   "from": "assets/lib/paper-puppet.js",
+   "sha256": "bea2c36f31b6cc2f233ba474784b2a1b3ff96caaeaaa83f2e3f30c3f1ed9bb01"
+  },
+  "lib/paper-motion.js": {
+   "from": "assets/lib/paper-motion.js",
+   "sha256": "84f18bbae23a47123f823d76fe6f58de1b83fd8dcece6477015fa03c95a0e6c6"
+  },
+  "lib/paper-life.js": {
+   "from": "assets/lib/paper-life.js",
+   "sha256": "25e5527552998ea9dc2fe8a65b07df53517a782393f2d526434d279ec2e449ec"
+  },
+  "lib/paper-music.js": {
+   "from": "assets/lib/paper-music.js",
+   "sha256": "ce4b4368c8253efd69e47ea7a4bb7ad76f526992dc3fe1ee911680bacb3498fa"
+  },
+  "lib/paper-sound.js": {
+   "from": "assets/lib/paper-sound.js",
+   "sha256": "2a4250df384062c74b66c32dfc0b4e361035b6c6dddb6b8543d362231334087c"
+  },
+  "templates/popup-3d/harness.js": {
+   "from": "assets/templates/popup-3d/harness.js",
+   "sha256": "9a8860cf9ecec40f4c3b5803f12cc17a51c880fdb11d42674409a3ec5ccb7735"
+  },
+  "scripts/capture.py": {
+   "from": "scripts/capture.py",
+   "sha256": "17fd10fd525c9060526cb4ccb1935f59c0be39e9c6cc27956ab42001bcc2da2b"
+  },
+  "scripts/character_sheet.py": {
+   "from": "scripts/character_sheet.py",
+   "sha256": "fca2a832e0160263eacd17a813d0bb65c031c653fd46a823ef591fb4399159d5"
+  }
+ }
+}

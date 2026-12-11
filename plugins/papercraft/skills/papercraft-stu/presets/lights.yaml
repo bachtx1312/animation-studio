@@ -1,0 +1,14 @@
+# Light presets for sets (library/sets/<id>.yaml: light: { preset: <name>, ...overrides }).
+# Starting points by TIME and PLACE only: no story's palette. key / fill / leak are the light's own colours; sky,
+# ground, haze, shadow tint and vignette colour are derived from them unless a set names them.
+# key_dir: [x, y, z] toward the light (x < 0 = from the left; y up; z toward the camera).
+morning:     { key: "#fff1dc", key_power: 2.4, key_dir: [-0.55, 0.85, 0.8], fill: "#e6ecf0", fill_power: 1.0, leak: "#6a5e54", vignette: 0.12, exposure: 0.9 }
+day:         { key: "#fff6ea", key_power: 2.6, key_dir: [-0.4, 1.0, 0.75], fill: "#eaeef0", fill_power: 1.0, leak: "#5e5850", vignette: 0.1, exposure: 0.88 }
+golden:      { key: "#ffcf96", key_power: 3.0, key_dir: [-0.85, 0.55, 0.55], fill: "#c9c4dc", fill_power: 0.85, leak: "#7a4a32", vignette: 0.16, exposure: 0.88 }
+dusk:        { key: "#ffb48c", key_power: 2.8, key_dir: [-0.85, 0.45, 0.5], fill: "#8a80b8", fill_power: 1.2, leak: "#4a3a6a", vignette: 0.18, exposure: 0.96 }
+night:       { key: "#cfd9ff", key_power: 2.3, key_dir: [-0.4, 0.9, 0.6], fill: "#8a9ad0", fill_power: 1.05, leak: "#2a3868", vignette: 0.18, exposure: 1.06 }
+overcast:    { key: "#eef0f0", key_power: 1.9, key_dir: [-0.2, 1.0, 0.6], fill: "#e4e8ea", fill_power: 1.2, leak: "#5a6064", vignette: 0.1, exposure: 0.92 }
+indoor_warm: { key: "#ffe2b8", key_power: 2.2, key_dir: [-0.5, 0.9, 0.85], fill: "#e8dccc", fill_power: 0.9, leak: "#5a3e2a", vignette: 0.2, exposure: 0.92 }
+indoor_cool: { key: "#eef2ff", key_power: 2.2, key_dir: [-0.45, 0.95, 0.8], fill: "#dfe6ee", fill_power: 1.0, leak: "#3e4a5a", vignette: 0.16, exposure: 0.9 }
+underwater:  { key: "#d8f2ee", key_power: 2.0, key_dir: [-0.2, 1.0, 0.5], fill: "#7cc0c0", fill_power: 1.1, leak: "#18485a", vignette: 0.22, exposure: 0.96 }
+cave:        { key: "#ffd9a8", key_power: 2.3, key_dir: [-0.3, 0.8, 0.9], fill: "#8a8078", fill_power: 0.8, leak: "#2a2420", vignette: 0.24, exposure: 1.02 }

@@ -1,0 +1,14 @@
+# Bước 2 · Kịch bản. Schema: .studio-skill/schemas/script.schema.json
+# cảnh -> shot -> beat. Mỗi beat là MỘT việc: một câu thoại (who + line), một hành động (who + action / pose),
+# hoặc một khoảng lặng (pause). id của beat tự sinh: <shot>_b<n>; đặt id riêng nếu muốn nó cố định khi chèn beat.
+title: "{title}"
+narrator: narrator
+scenes:
+  - id: s01
+    set: TODO_set_id
+    summary: "TODO"
+    shots:
+      - id: s01_sh01
+        desc: "TODO: nhìn thấy gì, góc máy gợi ý"
+        beats:
+          - { who: narrator, line: "TODO", emotion: calm }

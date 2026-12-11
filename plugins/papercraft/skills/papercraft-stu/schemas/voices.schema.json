@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "voices.yaml",
+  "type": "object",
+  "required": ["roles"],
+  "additionalProperties": false,
+  "$defs": {
+    "voice": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "voice": { "type": "string", "description": "tên giọng của provider, ví dụ vi-VN-HoaiMyNeural" },
+        "rate": { "type": "string", "pattern": "^[+-][0-9]+%$" },
+        "pitch": { "type": "string", "pattern": "^[+-][0-9]+Hz$" },
+        "volume": { "type": "string", "pattern": "^[+-][0-9]+%$" }
+      }
+    }
+  },
+  "properties": {
+    "provider": { "enum": ["edge-tts"] },
+    "default": { "$ref": "#/$defs/voice" },
+    "roles": { "type": "object", "description": "id vai -> giọng", "additionalProperties": { "$ref": "#/$defs/voice" } },
+    "emotions": { "type": "object", "description": "cảm xúc -> chỉnh rate / pitch (cộng dồn lên giọng của vai)", "additionalProperties": { "$ref": "#/$defs/voice" } },
+    "lines": { "type": "object", "description": "id câu -> chỉnh riêng", "additionalProperties": { "$ref": "#/$defs/voice" } },
+    "audition": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "text": { "type": "object", "description": "vai -> câu nghe thử (mặc định: câu đầu tiên của vai)", "additionalProperties": { "type": "string" } },
+        "candidates": { "type": "object", "description": "vai -> danh sách giọng ứng viên", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/voice" } } }
+      }
+    },
+    "gap": { "type": "number", "minimum": 0, "description": "khoảng nghỉ mặc định giữa hai câu, giây (0.35)" }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "brief.yaml",
+  "type": "object",
+  "required": [
+    "title",
+    "logline",
+    "language",
+    "duration_target",
+    "formats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "logline": {
+      "type": "string",
+      "minLength": 1,
+      "description": "1-2 câu: truyện kể về ai, muốn gì, chuyện gì xảy ra"
+    },
+    "language": {
+      "type": "string",
+      "description": "mã ngôn ngữ thoại và phụ đề, ví dụ vi, en"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "duration_target": {
+      "type": "number",
+      "minimum": 5,
+      "description": "độ dài mong muốn, giây"
+    },
+    "formats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "aspect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "aspect": {
+            "enum": [
+              "16:9",
+              "9:16",
+              "1:1",
+              "4:5"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "pattern": "^[0-9]+x[0-9]+$"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 12,
+      "maximum": 60
+    },
+    "mode": {
+      "enum": [
+        "storybook"
+      ],
+      "description": "pipeline hiện chỉ hỗ trợ storybook (sân khấu giấy nhìn thẳng)"
+    },
+    "time_of_day": {
+      "enum": [
+        "morning",
+        "day",
+        "golden",
+        "dusk",
+        "night",
+        "overcast",
+        "indoor_warm",
+        "indoor_cool",
+        "underwater",
+        "cave"
+      ],
+      "description": "gợi ý ánh sáng mặc định cho bối cảnh (presets/lights.yaml); từng bối cảnh vẫn chọn riêng"
+    },
+    "mood": {
+      "type": "string"
+    },
+    "setting": {
+      "type": "string",
+      "description": "nơi, thời gian, mùa, thời tiết"
+    },
+    "palette": {
+      "type": "object",
+      "description": "vai trò -> mã màu, lấy từ chính câu chuyện (references/craft.md mục 2)",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "paper",
+              "concept"
+            ]
+          },
+          "takes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "must_have": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "must_not": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "hướng thiết kế của tập (đã chốt với người dùng): mọi nhân vật / bối cảnh đọc nó; không có thì hỏi người dùng, đừng tự suy từ tuổi khán giả",
+      "properties": {
+        "style": {
+          "type": "string",
+          "description": "phong cách chung cho nhân vật (presets/styles.yaml); nhân vật có thể khác nếu có lý do"
+        },
+        "characters": {
+          "type": "string",
+          "description": "hướng chung cho nhân vật (hình dáng, cảm giác, tỉ lệ)"
+        },
+        "sets": {
+          "type": "string",
+          "description": "hướng chung cho bối cảnh"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ảnh tham khảo (đường dẫn trong dự án)"
+        },
+        "keep": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decided": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "nhật ký quyết định ngắn (ngày: điều đã chốt)"
+        }
+      }
+    }
+  }
+}

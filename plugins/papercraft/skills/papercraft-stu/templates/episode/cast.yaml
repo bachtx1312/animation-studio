@@ -1,0 +1,4 @@
+# Bước 3 · Nhân vật tham gia tập này. Schema: .studio-skill/schemas/cast.schema.json
+# Mỗi id trỏ tới library/characters/<id>.yaml (dùng lại giữa các tập). Người kể (narrator) không cần nhân vật giấy.
+# Dạng đầy đủ: { id: <id>, from: path/to/<id>.yaml, role: <role> }  (role = id vai trong script nếu khác id)
+cast: []

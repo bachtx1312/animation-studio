@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "script.yaml",
+  "type": "object",
+  "required": ["scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string" },
+    "narrator": { "type": "string", "description": "id vai người kể (mặc định narrator); không cần nhân vật giấy" },
+    "scenes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "shots"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "set": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "id bối cảnh (dùng ở bước dàn cảnh)" },
+          "summary": { "type": "string" },
+          "shots": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "required": ["id", "beats"], "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+                "desc": { "type": "string", "description": "nhìn thấy gì, góc máy gợi ý" },
+                "beats": {
+                  "type": "array", "minItems": 1,
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "properties": {
+                      "id": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "tùy chọn; mặc định <shot>_b<n>" },
+                      "who": { "type": "string", "description": "id vai (nhân vật hoặc narrator)" },
+                      "line": { "type": "string", "description": "câu thoại / lời kể" },
+                      "emotion": { "type": "string" },
+                      "action": { "type": "string", "description": "hành động, ví dụ look_up, hop, hide" },
+                      "pose": { "type": "string", "description": "tư thế có tên của nhân vật" },
+                      "sub": { "type": "boolean", "description": "hiện phụ đề (mặc định true)" },
+                      "pause": { "type": "number", "minimum": 0, "description": "khoảng lặng, giây" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

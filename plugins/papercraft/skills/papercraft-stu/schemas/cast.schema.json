@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cast.yaml",
+  "type": "object",
+  "required": ["cast"],
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string" },
+    "cast": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "oneOf": [
+          { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "id: library/characters/<id>.yaml" },
+          {
+            "type": "object", "required": ["id"], "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+              "from": { "type": "string", "description": "đường dẫn YAML nhân vật, tính từ gốc dự án" },
+              "role": { "type": "string", "description": "id vai trong script nếu khác id nhân vật" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

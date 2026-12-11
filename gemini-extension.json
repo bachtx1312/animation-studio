@@ -1,0 +1,6 @@
+{
+  "name": "animation-studio",
+  "version": "0.1.0",
+  "description": "Skills that let an AI agent make animated videos, one per animation style.",
+  "contextFileName": "AGENTS.md"
+}

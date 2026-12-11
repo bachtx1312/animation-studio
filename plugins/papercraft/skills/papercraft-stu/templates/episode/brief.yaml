@@ -1,0 +1,19 @@
+# Bước 1 · Brief. Schema: .studio-skill/schemas/brief.schema.json
+# Mọi giá trị dưới đây là của RIÊNG câu chuyện này: điền từ yêu cầu của người dùng, đừng giữ ví dụ.
+title: "{title}"
+logline: "TODO: 1-2 câu: truyện kể về ai, họ muốn gì, chuyện gì xảy ra"
+language: "TODO: mã ngôn ngữ thoại và phụ đề (vi, en, ja...)"
+audience: "TODO: khán giả"
+duration_target: TODO            # giây
+formats:
+{formats}
+fps: 30
+mode: storybook                  # pipeline hiện chỉ hỗ trợ storybook
+mood: "TODO: không khí của câu chuyện"
+setting: "TODO: nơi, thời gian, mùa, thời tiết"
+time_of_day: day                 # TODO nếu khác: morning | day | golden | dusk | night | overcast | indoor_warm | indoor_cool | underwater | cave
+palette: {}                      # vai trò -> #hex, lấy từ chính câu chuyện (references/craft.md mục 2)
+references: []                   # [{ path: refs/x.jpg, kind: concept | paper, takes: "..." }]
+design: {}                       # hướng thiết kế người dùng chốt: { style, characters, sets, references, keep, avoid, decided }
+must_have: []
+must_not: []

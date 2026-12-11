@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "07_animatic/score.yaml (the felt-piano score)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "off": { "type": "boolean", "description": "không có nhạc" },
+    "mood": { "enum": ["calm", "playful", "sad", "tense", "warm"] },
+    "key": { "enum": ["C", "C#", "Db", "D", "Eb", "E", "F", "F#", "Gb", "G", "Ab", "A", "Bb", "B"] },
+    "bpm": { "type": "number", "minimum": 50, "maximum": 140 },
+    "gain": { "type": "number", "minimum": 0, "maximum": 1 },
+    "seed": { "type": "integer" },
+    "bells": { "type": "array", "description": "chuông nhấn ở các beat: [{ beat: <id beat>, note: midi }]", "items": { "type": "object", "required": ["beat"], "properties": { "beat": { "type": "string" }, "note": { "type": "integer" } }, "additionalProperties": false } },
+    "bars": { "type": "array", "description": "tự viết nhạc (thay cho bản tự sinh): [{ beats, chord: [midi], melody: [[beat, midi]] }]" }
+  }
+}

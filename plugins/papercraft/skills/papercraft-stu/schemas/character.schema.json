@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "library/characters/<id>.yaml",
+  "type": "object",
+  "required": ["id", "name"],
+  "additionalProperties": false,
+  "$defs": {
+    "color": { "type": "string", "description": "#rrggbb, tên trong colors, hoặc tên:độ (fur:-0.2 tối hơn, fur:0.3 sáng hơn)" },
+    "num2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "prim": {
+      "type": "object", "minProperties": 1, "maxProperties": 1,
+      "properties": {
+        "ellipse": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 5, "description": "[cx, cy, rx, ry, xoay_rad?]" },
+        "circle": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "[cx, cy, r]" },
+        "capsule": { "type": "array", "items": { "type": "number" }, "minItems": 5, "maxItems": 5, "description": "[x0, y0, x1, y1, rộng]" },
+        "rect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 5, "description": "[x, y, rộng, cao, bo_góc?] (x, y = góc dưới trái)" },
+        "poly": { "type": "array", "items": { "$ref": "#/$defs/num2" }, "minItems": 3 },
+        "curve": {
+          "type": "object", "required": ["points", "width"], "additionalProperties": false,
+          "properties": { "points": { "type": "array", "items": { "$ref": "#/$defs/num2" }, "minItems": 2 }, "width": { "type": "number" } },
+          "description": "nét dày đi qua các điểm (xúc tu, đuôi, cuống)"
+        },
+        "strip": {
+          "type": "object", "required": ["points", "width"], "additionalProperties": false,
+          "properties": {
+            "points": { "type": "array", "items": { "$ref": "#/$defs/num2" }, "minItems": 2 }, "width": { "type": "number" },
+            "end": { "type": "number", "description": "độ rộng ở đầu mút (mặc định 15 % width)" },
+            "curl": { "type": "number", "minimum": 0, "maximum": 1.5, "description": "cuộn đầu mút: 0.3 móc, 1 xoắn ốc" },
+            "side": { "enum": [1, -1], "description": "chiều cuộn" },
+            "cut": { "enum": ["smooth", "angular"], "description": "smooth: đường cong, cuộn xoắn; angular: đoạn thẳng, gãy góc, mũi nhọn, đầu gập móc" },
+            "profile": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3, "description": "angular: [gốc, đỉnh, giữ] độ rộng dọc dải: gốc × width ở gốc, đủ rộng từ đỉnh đến giữ, rồi vuốt nhọn" },
+            "spiral": { "type": ["object", "boolean"], "description": "angular: kết thúc bằng xoắn ốc gãy góc { turns: 4, step, turn: 62, shrink: 0.72 }" },
+            "facet": { "type": "number", "description": "angular: nửa sáng của dải in sáng hơn k (giấy gấp)" }
+          },
+          "description": "dải giấy thuôn đi theo đường cong (lọn tóc, sợi râu, lông mày sắc, dải lụa, ngọn lửa)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "shape": { "type": "array", "items": { "$ref": "#/$defs/prim" }, "minItems": 1 },
+    "print": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "base": { "$ref": "#/$defs/color" },
+        "finish": { "enum": ["skin", "flat", "gradient"] },
+        "angle": { "type": "number" },
+        "spots": { "type": "object", "additionalProperties": false, "properties": { "count": { "type": "integer" }, "color": { "$ref": "#/$defs/color" } } },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["shape", "color"], "additionalProperties": false,
+            "properties": {
+              "shape": { "$ref": "#/$defs/shape" }, "color": { "$ref": "#/$defs/color" },
+              "lip": { "type": "number" }, "shadow": { "type": "number" }, "rim": { "type": "number" }, "mirror": { "type": "boolean" }
+            }
+          }
+        },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["kind"], "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["dot", "dab", "leaf", "tick", "scallop", "scale", "wave", "hatch", "brick", "panel", "rivet", "stripe"] },
+              "color": { "$ref": "#/$defs/color" }, "alpha": { "type": "number" }, "size": { "type": "number" }, "density": { "type": "number" }, "angle": { "type": "number" }
+            }
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["points"], "additionalProperties": false,
+            "properties": { "points": { "type": "array", "items": { "$ref": "#/$defs/num2" }, "minItems": 2 }, "width": { "type": "number" }, "color": { "$ref": "#/$defs/color" }, "alpha": { "type": "number" }, "mirror": { "type": "boolean" } }
+          }
+        },
+        "dots": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["at", "r"], "additionalProperties": false,
+            "properties": { "at": { "type": "array", "items": { "$ref": "#/$defs/num2" } }, "r": { "type": "number" }, "color": { "$ref": "#/$defs/color" }, "mirror": { "type": "boolean" } }
+          }
+        },
+        "shade": { "type": "number", "description": "độ đậm bóng trong viền (0 = tắt)" },
+        "custom": { "type": "string", "description": "tên hàm in riêng trong library/custom/<tên>.js" },
+        "params": { "type": "object" }
+      }
+    },
+    "part": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+        "generate": {
+          "type": "object", "required": ["kind"],
+          "description": "bộ sinh -> <name>_1..n. strands: { root: [[x0,y0],[x1,y1]] | {arc: [cx,cy,r|rx,ry,từ,đến]}, count, angle, toward, lean, fan, wave, rows (số | danh sách hàng), length, width, end, bend, curl, side, jitter, colors, mix, seed, highlight, facet, cut, profile, mass }. stream: { from, direction, length, spread, count, width, colors, spirals, speed_lines, wave, cut, facet, hidden } (xem references/character-yaml.md)",
+          "properties": { "kind": { "enum": ["strands", "stream"] } }
+        },
+        "use": { "type": "string", "description": "bộ phận dựng sẵn: library/parts/<tên>.yaml" },
+        "with": { "type": "object", "description": "tham số cho bộ phận dựng sẵn" },
+        "parent": { "type": "string" },
+        "pivot": { "$ref": "#/$defs/num2" },
+        "layer": { "type": "number" },
+        "rest": { "type": "number", "description": "góc nghỉ, độ" },
+        "hidden": { "type": "boolean", "description": "ẩn khi nghỉ; tư thế có show: [tên] làm nó hiện (luồng hơi, tia nước, phép thuật, đồ vật rút ra)" },
+        "toggle": { "type": "boolean", "description": "hiện khi nghỉ nhưng tư thế có hide: [tên] làm nó biến mất (áo choàng cởi ra, mũ bỏ xuống)" },
+        "view": { "enum": ["front", "three_quarter"], "description": "cho kit biết bộ phận này nhìn chính diện hay nghiêng 3/4" },
+        "shape": { "$ref": "#/$defs/shape" },
+        "print": { "$ref": "#/$defs/print" },
+        "mirror": { "type": "boolean", "description": "tạo cặp trái / phải: <name>L (x âm như đã viết, đổi dấu) và <name>R" },
+        "repeat": {
+          "type": "object", "required": ["count"], "additionalProperties": false,
+          "properties": { "count": { "type": "integer", "minimum": 2 }, "dx": { "type": "number" }, "dy": { "type": "number" }, "rot": { "type": "number" } },
+          "description": "nhân bản <name>_1..n, mỗi bản dịch dx, dy"
+        }
+      }
+    },
+    "pose": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "eyes": { "enum": ["open", "half", "sleepy", "closed", "happy"] },
+        "mouth": { "enum": ["closed", "smile", "talk", "open", "o", "frown", "pucker"], "description": "pucker: môi chu (thổi, huýt sáo, hôn)" },
+        "show": { "type": "array", "items": { "type": "string" }, "description": "hiện các bộ phận ẩn khi nghỉ (hidden: true), tên hoặc tiền tố*" },
+        "hide": { "type": "array", "items": { "type": "string" }, "description": "giấu các bộ phận toggle (hiện khi nghỉ), tên hoặc tiền tố*" },
+        "use": { "type": ["string", "array"], "items": { "type": "string" }, "description": "bắt đầu từ tư thế khác (của công thức, kit hoặc của chính nhân vật), rồi thêm / sửa" },
+        "look": { "$ref": "#/$defs/num2" },
+        "rot": { "type": "object", "additionalProperties": { "type": "number" } },
+        "move": { "type": "object", "additionalProperties": { "$ref": "#/$defs/num2" } },
+        "states": { "type": "object", "additionalProperties": { "type": ["string", "null"] } },
+        "lift": { "type": "number" },
+        "lean": { "type": "number" }
+      }
+    }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "name": { "type": "string" },
+    "seed": { "type": "integer" },
+    "base": { "enum": ["figure", "beast"], "description": "công thức dựng sẵn (tùy chọn): figure (thân người theo tham số), beast (sinh vật to lớn đứng hai chân: thân nặng, có mõm, có lông)" },
+    "style": { "type": "string", "description": "phong cách thiết kế (presets/styles.yaml): giá trị mặc định cho kit và công thức; chọn theo hướng thiết kế, không theo tuổi khán giả" },
+    "design": {
+      "type": "object", "additionalProperties": false,
+      "description": "hướng thiết kế đã chốt với người dùng: phiên làm việc sau đọc nó trước khi sửa nhân vật",
+      "properties": {
+        "intent": { "type": "string", "description": "nhân vật là gì, cảm giác cần có" },
+        "references": { "type": "array", "items": { "type": "string" }, "description": "ảnh tham khảo (đường dẫn trong dự án)" },
+        "keep": { "type": "array", "items": { "type": "string" }, "description": "điều phải giữ (người dùng đã chọn)" },
+        "avoid": { "type": "array", "items": { "type": "string" }, "description": "điều không được làm" },
+        "props": { "type": "array", "items": { "type": "string" }, "description": "đạo cụ câu chuyện cần (tên bộ phận phải có)" },
+        "decided": { "type": "array", "items": { "type": "string" }, "description": "nhật ký quyết định ngắn (ngày: điều đã chốt)" }
+      }
+    },
+    "kits": {
+      "type": "array", "description": "bộ phận ghép: { kit: head | face | hair | beard | mustache | hat, on: <bộ phận>, … } (./studio catalog)",
+      "items": { "type": "object", "required": ["kit"], "properties": { "kit": { "enum": ["head", "face", "hair", "beard", "mustache", "hat"] }, "on": { "type": "string" } } }
+    },
+    "mount": { "enum": ["stand", "hang", "rod", "free"], "description": "stand: đứng trên sàn (mặc định, y >= 0); hang: treo dây từ trên (mây, sao, đèn lồng); rod: cắm que từ dưới (rối que); free: lơ lửng không điểm tựa. Khác stand: vẽ quanh gốc (0, 0), được dưới y = 0, đặt ở mốc có độ cao" },
+    "thread": { "type": "boolean", "description": "hang: hiện dây treo (mặc định true)" },
+    "rod": { "type": "boolean", "description": "rod: hiện que (mặc định true)" },
+    "params": { "type": "object", "description": "tham số của công thức (base)" },
+    "colors": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } },
+    "parts": { "type": "array", "items": { "$ref": "#/$defs/part" } },
+    "remove": { "type": "array", "items": { "type": "string" } },
+    "override": { "type": "object", "additionalProperties": { "$ref": "#/$defs/part" } },
+    "add": { "type": "array", "items": { "$ref": "#/$defs/part" } },
+    "eyes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["at", "gap", "r"],
+      "properties": {
+        "at": { "$ref": "#/$defs/num2" }, "gap": { "type": "number" }, "r": { "type": "number" }, "parent": { "type": "string" }, "layer": { "type": "number" },
+        "iris": { "$ref": "#/$defs/color" }, "skin": { "$ref": "#/$defs/color" }, "white": { "$ref": "#/$defs/color" }, "lid": { "enum": ["half", "sleepy", "closed", "happy", null] },
+        "style": { "enum": ["kit", "almond", "printed", "carved"], "description": "kit: mắt tròn hoạt hình có lòng trắng; almond: mắt hạnh nhân, tròng nhỏ; printed: mắt chấm in lên vật; carved: mắt khoét lõm" },
+        "tilt": { "type": "number", "description": "almond: nghiêng khóe mắt ngoài, độ (+ xếch lên, - cụp xuống)" },
+        "ink": { "$ref": "#/$defs/color" }, "shine": { "type": "boolean", "description": "printed: chấm sáng trong mắt" }
+      }
+    },
+    "mouth": {
+      "type": "object", "additionalProperties": false,
+      "required": ["at", "w"],
+      "properties": {
+        "at": { "$ref": "#/$defs/num2" }, "w": { "type": "number" }, "parent": { "type": "string" }, "layer": { "type": "number" },
+        "teeth": { "type": "boolean" }, "ink": { "$ref": "#/$defs/color" }, "state": { "type": "string" },
+        "lip": { "$ref": "#/$defs/color", "description": "màu môi chu (mặc định: da nơi miệng đặt, tối 0.2)" },
+        "facing": { "enum": [-1, 0, 1], "description": "môi chu lệch về phía mặt hướng tới (mặt nghiêng: 1 phải, -1 trái)" },
+        "pucker": { "$ref": "#/$defs/num2", "description": "vị trí tâm môi chu so với at [dx, dy] (mặc định lệch theo facing)" },
+        "style": { "enum": ["kit", "printed"], "description": "kit: miệng hoạt hình có lưỡi / răng; printed: nét miệng in đơn giản" }
+      }
+    },
+    "poses": { "type": "object", "additionalProperties": { "$ref": "#/$defs/pose" } },
+    "motions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["preset"],
+        "properties": { "preset": { "enum": ["biped_walk", "wave", "wiggle", "bob", "spin", "drift", "puff", "pulse", "custom"] }, "pose": { "$ref": "#/$defs/pose" }, "custom": { "type": "string" } }
+      }
+    },
+    "sheet": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "expressions": { "type": "array", "items": { "type": "string" } },
+        "actions": { "type": "array", "items": { "type": "string" } },
+        "motions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "voice_hint": { "type": "string", "description": "gợi ý giọng: tuổi, giới, tính cách" },
+    "notes": { "type": "string" }
+  }
+}

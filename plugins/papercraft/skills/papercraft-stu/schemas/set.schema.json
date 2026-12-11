@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "library/sets/<id>.yaml (a real paper set)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "width",
+    "marks",
+    "elements",
+    "light"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "width": {
+      "type": "number"
+    },
+    "back": {
+      "type": "number"
+    },
+    "front": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "marks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 3
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "type": "string",
+          "description": "presets/lights.yaml: morning, day, golden, dusk, night, overcast, indoor_warm, indoor_cool, underwater, cave"
+        },
+        "key": {
+          "type": "string"
+        },
+        "key_power": {
+          "type": "number"
+        },
+        "key_dir": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "fill": {
+          "type": "string"
+        },
+        "fill_power": {
+          "type": "number"
+        },
+        "sky": {
+          "type": "string"
+        },
+        "ground": {
+          "type": "string"
+        },
+        "leak": {
+          "type": "string"
+        },
+        "vignette": {
+          "type": "number"
+        },
+        "vignette_color": {
+          "type": "string"
+        },
+        "shadow_tint": {
+          "type": "string"
+        },
+        "haze": {
+          "type": "string"
+        },
+        "exposure": {
+          "type": "number"
+        }
+      }
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "ground",
+              "backdrop",
+              "hills",
+              "flat",
+              "tree",
+              "bush",
+              "rock",
+              "flower",
+              "strip",
+              "ledge",
+              "flats",
+              "scatter"
+            ]
+          }
+        }
+      }
+    },
+    "life": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "motes",
+              "fallers",
+              "flyers",
+              "flock",
+              "mist",
+              "puffs"
+            ]
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "hướng thiết kế của bối cảnh đã chốt",
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ảnh tham khảo (đường dẫn trong dự án)"
+        },
+        "keep": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decided": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "nhật ký quyết định ngắn (ngày: điều đã chốt)"
+        },
+        "intent": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Bước 4 · Giọng nói. Schema: .studio-skill/schemas/voices.schema.json
+# Chọn giọng theo NGÔN NGỮ của brief: ./studio voices --lang <mã ngôn ngữ> liệt kê giọng của provider.
+# Phân biệt các vai bằng giọng, rate (tốc độ, ±%) và pitch (cao độ, ±Hz). Vai nào đã có trong library/voices.yaml
+# thì không cần khai báo lại.
+provider: edge-tts
+default: { voice: "TODO: giọng mặc định cho ngôn ngữ của brief" }
+roles: {}                        # vai -> { voice, rate, pitch }
+emotions: {}                     # cảm xúc trong script -> chỉnh rate / pitch, ví dụ <emotion>: { rate: "+8%", pitch: "+6Hz" }
+lines: {}                        # id câu -> chỉnh riêng
+gap: 0.35                        # khoảng nghỉ giữa hai câu (giây)
+audition:                        # ./studio build <ep> voice --audition
+  candidates: {}                 # vai -> [ { voice, rate, pitch }, ... ]
+  text: {}                       # vai -> câu nghe thử (mặc định: câu đầu của vai)
